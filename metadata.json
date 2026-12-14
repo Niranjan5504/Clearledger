@@ -1,0 +1,6 @@
+{
+  "name": "ClearLedger — Personal Expense Tracker",
+  "description": "Simple, mobile-first personal expense, income, and budget tracker built with Next.js, Express, and MongoDB.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
