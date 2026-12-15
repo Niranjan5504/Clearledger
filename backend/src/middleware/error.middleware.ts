@@ -42,9 +42,11 @@ export const errorHandler = (
         ? err.message
         : 'An unexpected server error occurred';
 
-  if (!env.isProduction) {
-    console.error('[API Error]', err);
-  }
+  // if (!env.isProduction) {
+  //   console.error('[API Error]', err);
+  // }
+
+  console.error('[API Error]', err);
 
   return sendError(res, 500, message, 'INTERNAL_SERVER_ERROR');
 };
