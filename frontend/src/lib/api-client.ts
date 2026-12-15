@@ -1,15 +1,7 @@
 const resolveApiBaseUrl = (): string => {
   const configured = process.env.NEXT_PUBLIC_API_URL?.trim();
-  if (typeof window !== 'undefined') {
-    const isLocalHost =
-      window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
-    // In remote/preview environments (e.g. *.run.app), use Next.js same-origin rewrite proxy
-    // so HTTP-only cookies and API requests route cleanly to the backend.
-    if (!isLocalHost) {
-      return '/api/v1';
-    }
-  }
-  return configured || '/api/v1';
+  if (configured) return configured;
+  return '/api/v1';
 };
 
 export class ApiClientError extends Error {
